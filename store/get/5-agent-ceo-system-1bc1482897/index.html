@@ -498,7 +498,7 @@
       <span class="cos">Chief of Staff</span>
       <div class="mgrs"><span>Email Manager</span><span>Time Manager</span><span>Focus Manager</span><span>CEO Scoreboard</span></div>
     </div>
-    <p class="sub">Thank you. Your receipt is in your email. Download the folder, then follow the 3 steps below. Setup takes about 20 minutes.</p>
+    <p class="sub">Thank you. Download the folder, then follow the 3 steps below. Setup takes about 20 minutes.</p>
     <div class="btns dlbtn"><a class="btn arrow" href="./5-agent-ceo-system.zip" download>Download your 5 agents</a></div>
     <p class="under">Keep this page. Your download works any time you come back.</p>
   </div>
@@ -566,30 +566,5 @@
     <div class="right"><span>All sales are final.</span></div>
   </div>
 </footer>
-<script>
-(function(){
-  var sid=new URLSearchParams(location.search).get('session_id')||'';
-  var btns=document.querySelectorAll('a[href$=".zip"]');
-  if(/^cs_live_[A-Za-z0-9]{20,200}$/.test(sid)){
-    var u='https://ota-checkout-api.netlify.app/api/download?session_id='+encodeURIComponent(sid);
-    btns.forEach(function(a){a.href=u;a.removeAttribute('download');});
-    try{
-      if(!sessionStorage.getItem('rcpt_'+sid)){
-        fetch('https://ota-checkout-api.netlify.app/api/send-receipt',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:sid})})
-          .then(function(r){if(r.ok)sessionStorage.setItem('rcpt_'+sid,'1');}).catch(function(){});
-      }
-    }catch(e){}
-  }else{
-    var shown=false;
-    btns.forEach(function(a){
-      if(a.closest('nav')){a.remove();return;}
-      var box=a.closest('.btns')||a.closest('.buy')||a.parentNode;
-      if(!shown){shown=true;var p=document.createElement('p');p.className='under';
-        p.textContent='To download, open this page from the link in your receipt or thank-you email.';box.replaceWith(p);}
-      else{box.remove();}
-    });
-  }
-})();
-</script>
 </body>
 </html>

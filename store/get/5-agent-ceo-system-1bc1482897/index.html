@@ -9,6 +9,17 @@
   gtag('js', new Date());
 </script>
 <!-- End Google tag -->
+<!-- Google Ads tag -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18667429785"></script>
+<script>gtag('config', 'AW-18667429785');</script>
+<script>
+  // Count the sale once per browser. Buyers come back to this page to download again.
+  (function(){
+    var k='ota_5agent_sale_sent', seen=false;
+    try { seen=localStorage.getItem(k); localStorage.setItem(k,'1'); } catch(e) {}
+    if(!seen) gtag('event', 'conversion', {send_to: 'AW-18667429785/0dAHCMiDx9kdEJm_qcVF', value: 17, currency: 'USD'});
+  })();
+</script>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex, nofollow" />
